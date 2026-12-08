@@ -1,0 +1,17 @@
+# env files
+.env
+
+# OS generated files
+.DS_Store
+
+#IDE files
+.idea/
+.vscode/
+
+# Logs
+logs
+*.log
+
+## Dependency directories
+node_modules/
+__pycache__/
