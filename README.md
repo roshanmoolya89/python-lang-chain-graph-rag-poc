@@ -18,7 +18,7 @@ from the terminal.
 
 ## Requirements
 
-- Python 3.10 or newer
+- Python 3.10 through 3.13 (Python 3.13 recommended)
 - A Google AI API key
 - macOS, Linux, or Windows
 
@@ -46,14 +46,14 @@ gemini-rag-bot/
    **macOS/Linux**
 
    ```bash
-   python3 -m venv .venv
+   python3.13 -m venv .venv
    source .venv/bin/activate
    ```
 
    **Windows**
 
    ```bash
-   python -m venv .venv
+   py -3.13 -m venv .venv
    .venv\Scripts\activate
    ```
 
@@ -118,3 +118,22 @@ state. `MemorySaver` stores the conversation in memory under the thread ID
 Keep API credentials outside source control and rotate them if they are exposed.
 Conversation history is stored only in memory and is discarded when the application
 stops.
+
+## Troubleshooting
+
+### Package has no matching distribution
+
+If installation reports packages such as `onnxruntime` or `pulsar-client` are unavailable,
+verify that you are using Python 3.10 through 3.13, with Python 3.13 recommended.
+Some packages do not publish wheels for preview or very new Python versions.
+
+Recreate the virtual environment explicitly:
+
+```bash
+deactivate 2>/dev/null || true
+rm -rf .venv
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
