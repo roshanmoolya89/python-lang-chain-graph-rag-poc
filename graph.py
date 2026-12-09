@@ -1,4 +1,3 @@
-
 import os
 from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
@@ -33,7 +32,7 @@ def rewrite(state:State):
         f"Conversation:\n{history}\n\nLatest message: {latest}"
     )
     result = llm.invoke(prompt)
-    print("REWRITTEN:", str(result.text)) 
+    
     return {"question" : str(result.text)}
 
 def retrieve(state: State):
