@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chat</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 640px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      #messages {
+        height: 60vh;
+        overflow-y: auto;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 1rem;
+      }
+      .msg {
+        margin: 0.5rem 0;
+        padding: 0.5rem 0.75rem;
+        border-radius: 8px;
+        white-space: pre-wrap;
+      }
+      .user {
+        background: #e8f0fe;
+        text-align: right;
+      }
+      .bot {
+        background: #f1f1f1;
+      }
+      form {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+      input {
+        flex: 1;
+        padding: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Chat</h1>
+    <div id="messages"></div>
+    <form id="form">
+      <input
+        id="input"
+        placeholder="Ask something..."
+        autocomplete="off"
+        required
+      />
+      <button>Send</button>
+    </form>
+
+    <script>
+      const sessionId = crypto.randomUUID();
+      const messages = document.getElementById("messages");
+      const form = document.getElementById("form");
+      const input = document.getElementById("input");
+
+      function addMessage(text, who) {
+        const div = document.createElement("div");
+        div.className = "msg " + who;
+        div.textContent = text;
+        messages.appendChild(div);
+        messages.scrollTop = messages.scrollHeight;
+        return div;
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+        input.value = "";
+        addMessage(text, "user");
+        const pending = addMessage("Thinking...", "bot");
+        try {
+          const res = await fetch("/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: text, session_id: sessionId }),
+          });
+          if (!res.ok) throw new Error("Server error " + res.status);
+          const data = await res.json();
+          pending.textContent = data.reply;
+        } catch (err) {
+          pending.textContent = "Error: " + err.message;
+        }
+      });
+    </script>
+  </body>
+</html>
